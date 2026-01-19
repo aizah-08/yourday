@@ -85,3 +85,23 @@ function detect(){
 
   raf = requestAnimationFrame(detect);
 }
+function afterMicSuccess() {
+  startConfetti(); // your existing confetti
+
+  document.getElementById("afterBlow").classList.remove("hidden");
+
+  setTimeout(() => {
+    document.getElementById("littleMsg").classList.add("hidden");
+    document.getElementById("envelope").classList.remove("hidden");
+  }, 4000);
+}
+
+document.getElementById("envelope").addEventListener("click", () => {
+  const env = document.getElementById("envelope");
+  env.classList.add("open");
+
+  setTimeout(() => {
+    env.classList.add("hidden");
+    document.getElementById("letterCard").classList.remove("hidden");
+  }, 600);
+});
